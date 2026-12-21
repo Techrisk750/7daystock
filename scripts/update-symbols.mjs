@@ -1,15 +1,4 @@
-odczas pobierania symboli USA`);
-  }
-  const raw = await res.json();
-
-  // Filtrujemy tylko zwykłe akcje (Common Stock) i ETF-y (ETP), żeby nie zaśmiecać listy warrantami/obligacjami
-  const usSymbols = raw
-    .filter((item) => {
-      if (!item.symbol || !item.description) return false;
-      if (item.symbol.includes('.')) return false; // pomijamy egzotyczne klasy
-      return item.type === 'Common Stock' || item.type === 'ETP';
-    })
-    .map((item) => ({import fs from 'node:fs/promises';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const API_KEY = process.env.FINNHUB_API_KEY;
@@ -18,7 +7,7 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-// Stała lista głównych spółek i ETF-ów z GPW (Finnhub free nie zwraca pełnego rynku WSE)
+// Stała lista głównych spółek i ETF-ów z GPW (darmowy Finnhub nie zwraca rynku WSE)
 const GPW_CORE = [
   { ticker: 'PKO', name: 'PKO Bank Polski S.A.', market: 'GPW', type: 'Akcja' },
   { ticker: 'PEO', name: 'Bank Pekao S.A.', market: 'GPW', type: 'Akcja' },
@@ -45,11 +34,22 @@ const GPW_CORE = [
 ];
 
 async function main() {
-  console.log('Pobieranie listy symboli USA z Finnhub...');
+  console.log('Pobieranie pełnej listy spółek i ETF-ów z USA z Finnhub...');
   const url = `https://finnhub.io/api/v1/stock/symbol?exchange=US&token=${API_KEY}`;
   const res = await fetch(url);
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status} p
+    throw new Error(`HTTP ${res.status} podczas pobierania symboli USA`);
+  }
+  const raw = await res.json();
+
+  // Filtrujemy tylko zwykłe akcje (Common Stock) i ETF-y (ETP)
+  const usSymbols = raw
+    .filter((item) => {
+      if (!item.symbol || !item.description) return false;
+      if (item.symbol.includes('.')) return false;
+      return item.type === 'Common Stock' || item.type === 'ETP';
+    })
+    .map((item) => ({
       ticker: item.symbol,
       name: item.description,
       market: 'USA',
@@ -58,8 +58,12 @@ async function main() {
 
   const combined = [...GPW_CORE, ...usSymbols];
   const outPath = path.resolve('public/symbols.json');
-  await fs.writeFile(outPath, JSON.stringify({ updatedAt: new Date().toISOString(), count: combined.length, symbols: combined }), 'utf8');
-  console.log(`Zapisano ${combined.length} instrumentów do public/symbols.json`);
+  await fs.writeFile(
+    outPath,
+    JSON.stringify({ updatedAt: new Date().toISOString(), count: combined.length, symbols: combined }),
+    'utf8'
+  );
+  console.log(`Zapisano ${combined.length} instrumentów (w tym ${usSymbols.length} z USA) do public/symbols.json`);
 }
 
 main().catch((err) => {
