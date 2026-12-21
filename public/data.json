@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:34:09.808Z",
+  "updatedAt": "2026-12-21T12:49:22.871Z",
   "weeklyEditions": [
     {
       "id": "w50",
@@ -132,12 +132,12 @@
       "weekChange": "+1,48%",
       "positive": true,
       "sparkline": [
-        559.1,
         560.4,
         559.6,
         561.9,
         563,
         564.2,
+        670.7,
         670.7
       ],
       "description": "Pasywny fundusz ETF zarządzany przez Vanguard, odwzorowujący wyniki indeksu S&P 500 — czyli 500 największych amerykańskich spółek giełdowych z kluczowych sektorów gospodarki USA.",
