@@ -1,35 +1,39 @@
 name: Cotygodniowa aktualizacja 7DayStock
 
-on:
-  schedule:
-    # Uruchamia się w każdą niedzielę o 20:00 UTC (21:00 CET)
-    - cron: '0 20 * * 0'
-  workflow_dispatch: # Możliwość ręcznego uruchomienia z zakładki Actions
+   on:
+     schedule:
+       - cron: '0 20 * * 0'
+     workflow_dispatch:
 
-permissions:
-  contents: write
+   permissions:
+     contents: write
 
-jobs:
-  update-data:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Pobierz repozytorium
-        uses: actions/checkout@v4
+   jobs:
+     update-data:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Pobierz repozytorium
+           uses: actions/checkout@v4
 
-      - name: Ustaw Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+         - name: Ustaw Node.js
+           uses: actions/setup-node@v4
+           with:
+             node-version: '20'
 
-      - name: Zaktualizuj data.json przez Finnhub API
-        env:
-          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-        run: node scripts/update-data.mjs
+         - name: Zaktualizuj data.json przez Finnhub API
+           env:
+             FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+           run: node scripts/update-data.mjs
 
-      - name: Zapisz i wypchnij zmiany
-        run: |
-          git config user.name "7DayStock Bot"
-          git config user.email "bot@7daystock.local"
-          git add public/data.json || true
-          git diff --staged --quiet || git commit -m "chore: cotygodniowa aktualizacja danych 7DayStock"
-          git push
+         - name: Pobierz pełną bazę spółek (symbols.json)
+           env:
+             FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+           run: node scripts/update-symbols.mjs
+
+         - name: Zapisz i wypchnij zmiany
+           run: |
+             git config user.name "7DayStock Bot"
+             git config user.email "bot@7daystock.local"
+             git add public/data.json public/symbols.json || true
+             git diff --staged --quiet || git commit -m "chore: cotygodniowa aktualizacja danych i bazy spółek 7DayStock"
+             git push
