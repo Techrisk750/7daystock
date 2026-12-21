@@ -1,0 +1,94 @@
+{
+  "updatedAt": "2026-12-17T18:00:00Z",
+  "weeklyEditions": [
+    {
+      "id": "w50",
+      "label": "Wydanie 14–20 gru 2026",
+      "headline": "Amerykańskie indeksy przy szczytach, surowce w centrum uwagi",
+      "summary": "Sektor technologiczny oraz banki w USA utrzymują pozytywne momentum. Na rynku surowców uwagę przyciąga wysoka zmienność na kakao oraz stabilizacja złota powyżej kluczowych wsparć.",
+      "indices": [
+        { "name": "S&P 500", "value": "6 184,20", "change": "+1,14%", "positive": true },
+        { "name": "NASDAQ 100", "value": "21 428,50", "change": "+1,62%", "positive": true },
+        { "name": "DOW JONES", "value": "44 210,80", "change": "+0,48%", "positive": true },
+        { "name": "US 10Y YIELD", "value": "4,18%", "change": "-0,06%", "positive": false }
+      ]
+    },
+    {
+      "id": "w49",
+      "label": "Wydanie 7–13 gru 2026",
+      "headline": "Selektywny wzrost na GPW i rotacja w stronę spółek dywidendowych",
+      "summary": "Na warszawskim parkiecie najlepiej radziły sobie banki oraz średnie spółki z mWIG40. Inwestorzy w USA uważnie śledzą komunikację Fed przed kolejnym rokiem.",
+      "indices": [
+        { "name": "S&P 500", "value": "6 114,50", "change": "+0,62%", "positive": true },
+        { "name": "NASDAQ 100", "value": "21 086,90", "change": "+0,91%", "positive": true },
+        { "name": "WIG20", "value": "2 418,10", "change": "+1,34%", "positive": true },
+        { "name": "US 10Y YIELD", "value": "4,24%", "change": "+0,04%", "positive": true }
+      ]
+    }
+  ],
+  "editorialAssets": [
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corp.",
+      "category": "Akcje USA",
+      "conviction": "Wysoka",
+      "price": "$442,80",
+      "weekChange": "+1,4%",
+      "thesis": "Dominacja w chmurze Azure oraz monetyzacja narzędzi Copilot w segmencie korporacyjnym.",
+      "pros": ["Silny bilans i ogromne przepływy pieniężne (FCF)", "Przewaga ekosystemu Office 365 + AI", "Regularnie rosnąca dywidenda"],
+      "cons": ["Wymagająca wycena wskaźnikowa (P/E > 30)", "Wysokie nakłady inwestycyjne (CapEx) na centra danych"]
+    },
+    {
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "category": "ETF",
+      "conviction": "Fundament",
+      "price": "$564,20",
+      "weekChange": "+1,14%",
+      "thesis": "Najbardziej efektywny kosztowo sposób na ekspozycję na 500 największych spółek z USA.",
+      "pros": ["Ultraniskie opłaty za zarządzanie (TER 0,03%)", "Automatyczna selekcja zwycięzców rynku", "Wysoka płynność i dywersyfikacja"],
+      "cons": ["Wysoka koncentracja w spółkach technologicznych", "Ryzyko walutowe USD/PLN"]
+    },
+    {
+      "ticker": "PKO",
+      "name": "PKO Bank Polski",
+      "category": "GPW",
+      "conviction": "Dywidenda",
+      "price": "61,40 zł",
+      "weekChange": "+2,1%",
+      "thesis": "Lider polskiego sektora bankowego z wysokim ROE i silnym potencjałem dywidendowym.",
+      "pros": ["Największa baza depozytowa w Polsce", "Atrakcyjna stopa dywidendy", "Sprawna cyfryzacja (aplikacja IKO)"],
+      "cons": ["Wrażliwość na obniżki stóp procentowych NBP", "Ryzyko regulacyjne i podatkowe"]
+    }
+  ],
+  "analyzerAssets": [
+    {
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF (S&P500)",
+      "market": "USA",
+      "type": "ETF",
+      "price": "$564,20",
+      "weekChange": "+1,14%",
+      "positive": true,
+      "sparkline": [557.8, 559.1, 560.4, 559.6, 561.9, 563.0, 564.2],
+      "description": "Pasywny fundusz ETF zarządzany przez Vanguard, odwzorowujący wyniki indeksu S&P 500 — czyli 500 największych amerykańskich spółek giełdowych z kluczowych sektorów gospodarki USA.",
+      "recentMoves": "Najpopularniejszy ETF odwzorowujący indeks 500 największych spółek amerykańskich (S&P 500) utrzymuje stabilny trend wzrostowy.",
+      "drivers": ["Minimalny koszt zarządzania (TER 0,03%)", "Ekspozycja na 500 największych firm w USA", "Szeroka dywersyfikacja sektorowa"],
+      "verdict": "Warte uwagi (fundament portfela)",
+      "verdictTone": "buy",
+      "plans": "Idealna baza do długoterminowej strategii regularnych dopłat (DCA).",
+      "balance": {
+        "revenue": "500 spółek USA",
+        "netIncome": "Indeks S&P 500",
+        "debtLabel": "Koszt roczny (TER)",
+        "debtValue": "0,03%",
+        "rating": "9,5/10",
+        "bars": [
+          { "label": "Koszt zarządzania", "value": "Minimalny", "pct": 99 },
+          { "label": "Dywersyfikacja", "value": "Bardzo wysoka", "pct": 92 },
+          { "label": "Płynność", "value": "Maksymalna", "pct": 99 }
+        ]
+      }
+    }
+  ]
+}
